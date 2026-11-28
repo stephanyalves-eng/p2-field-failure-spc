@@ -156,6 +156,21 @@ Notebook: [notebooks/03_msa.ipynb](notebooks/03_msa.ipynb). Simulated study: 10 
 
 ![Study variation](reports/figures/msa_study_var.png)
 
+### PFMEA and control plan
+
+[reports/PFMEA.xlsx](reports/PFMEA.xlsx) (AIAG-VDA form, grouped by structure, function, failure, risk and optimization) and [reports/control_plan.xlsx](reports/control_plan.xlsx), built from [data/pfmea/](data/pfmea) with `python -m src.reports.build_pfmea`. Severity, occurrence and detection are my ratings; the reason for each one, citing the SPC, capability and MSA results, is written next to it.
+
+| # | Failure chain | S | O | D | AP | Main action | After (S/O/D, AP) |
+|---|---|---:|---:|---:|:---:|---|---|
+| 1 | Tool change shifts crimp height (under-crimp) | 9 | 6 | 5 | H | First-off check of 5 parts after every tool change | 9/4/5, H |
+| 2 | Higher variation on shift 3 | 9 | 5 | 7 | H | Control chart by shift, shift 3 setup audit | 9/5/4, H |
+| 3 | Gauge variation hides nonconforming crimps | 9 | 4 | 6 | H | Better gauge repeatability, new Gage R&R to %GRR < 10% | 9/4/4, H |
+| 4 | Terminal in the wrong connector cavity (from the 8D) | 8 | 4 | 8 | H | Keyed cavities and a functional signal test | 8/2/3, L |
+
+- All four failure chains start at high priority. The proposed actions take row 4 to L, because error-proofing cuts both occurrence and detection. Rows 1–3 stay H: with severity 9 and occurrence 4–7, the AP table used gives H for almost every detection rating, so these rows need a lower occurrence (for example in-process crimp force monitoring or a more stable applicator) or near-certain detection, not only better charts.
+- The control plan makes crimp height a special characteristic with X-bar/R charts per machine and shift, adds first-off verification after tool changes, a weekly range-by-shift review, a gauge MSA after the improvement and then yearly, and a 100% functional test for cavity position. Each line has a reaction plan.
+- **AP source:** the AIAG-VDA Action Priority table belongs to the copyrighted AIAG & VDA FMEA Handbook (2019), which I did not have. The AP values were looked up in the [Relyence reproduction of the table](https://relyence.com/help/user-guide/fmea-ap.html) and should be confirmed against the handbook before any real use. The table itself is not reproduced in this repository.
+
 ## Data
 
 Sources, extraction dates and licenses: [data/README.md](data/README.md).
@@ -186,6 +201,7 @@ A complaint can name several components, so the 7,483 complaints make 12,837 com
 - **FAA SDR:** reports filtered to the A320 family and JASC codes 24xx; Pareto by JASC subsystem (official titles, [data/mappings/jasc_ata24.csv](data/mappings/jasc_ata24.csv)) and by part group ([data/mappings/sdr_part_groups.csv](data/mappings/sdr_part_groups.csv)).
 - **SPC:** X-bar and R limits from R-bar with the NIST factors A2, D3, D4 ([NIST/SEMATECH e-Handbook 6.3.2.1](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm)); d2 by numerical integration, checked against NIST's A2 for n = 2–10. Western Electric rules 1–4 on the X-bar chart; rule 1 and the 8-point run on the R chart.
 - **Capability:** NIST 6.1.6 formulas; Cp/Cpk with within-subgroup sigma (R-bar / d2), Pp/Ppk with the overall standard deviation; approximate 95% interval for Cpk from NIST; Anderson-Darling normality test (SciPy, interpolated p-value) plus a normal probability plot.
+- **PFMEA:** AIAG-VDA 7-step structure; ratings and their reasons in `data/pfmea/pfmea.csv`; Action Priority looked up per row (see the AP source note above); control plan in AIAG layout linked to the PFMEA rows.
 - **Gage R&R:** two-way crossed ANOVA with interaction (pooled when p ≥ 0.05), variance components from expected mean squares, ndc = floor(1.41 × sd_part / sd_GRR); the variance-component step reproduces the published Minitab crossed Gage R&R example (%GRR 27.86%, ndc 4).
 - **Trend by model year:** share of each model year's complaints that name the electrical system, because sales volumes are not available to compute rates.
 
@@ -213,6 +229,8 @@ python -m src.data.download_faa_sdr    # FAA SDR, A320 family, ATA 24 -> data/pr
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_field_failures.ipynb
 python -m src.reports.build_8d         # Ishikawa figure and reports/8D.pdf from reports/8D.md
 python -m src.simulate.crimp           # simulated crimp height -> data/simulated/
+python -m src.simulate.gage            # simulated Gage R&R study -> data/simulated/
+python -m src.reports.build_pfmea      # reports/PFMEA.xlsx and reports/control_plan.xlsx
 ```
 
 The notebook writes the figures to `reports/figures/` and the Pareto tables to `reports/tables/`.
