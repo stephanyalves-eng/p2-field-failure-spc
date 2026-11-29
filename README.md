@@ -2,7 +2,7 @@
 
 Technical design and backlog map: [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
-**Status: v0.1.** Field failure analysis (NHTSA and FAA data, Pareto charts) and an 8D on a real recall are done. The process side (crimp height simulator, SPC, capability, Gage R&R, PFMEA, control plan and app) comes in v1.0.
+**Status: v0.1 released; v1.0 content complete.** Field failure analysis, 8D, crimp height simulator, SPC, capability, Gage R&R, PFMEA, control plan and the [live SPC app](https://field-failure-spc.streamlit.app/) are done; the case study and the v1.0 release come next.
 
 ## Business question
 
@@ -179,7 +179,7 @@ Notebook: [notebooks/03_msa.ipynb](notebooks/03_msa.ipynb). Simulated study: 10 
 streamlit run app/streamlit_app.py
 ```
 
-Public deployment (Streamlit Community Cloud): to be done from the author's account; link pending.
+**Live app:** https://field-failure-spc.streamlit.app/ (Streamlit Community Cloud, deployed from `main`).
 
 ## Data
 
