@@ -1,0 +1,8 @@
+# Stephany Alves Design System, light theme
+[theme]
+base = "light"
+primaryColor = "#0B302B"
+backgroundColor = "#F5F4EC"
+secondaryBackgroundColor = "#E4ECE7"
+textColor = "#101714"
+font = "sans serif"
