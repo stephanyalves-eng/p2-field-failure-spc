@@ -1,5 +1,7 @@
 # Field failure intelligence and crimping SPC
 
+![Field failure intelligence and crimping SPC](docs/media/banner-github-1280x640.png)
+
 Technical design and backlog map: [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
 **Status: v1.0.** Case study: [docs/CASE_STUDY.md](docs/CASE_STUDY.md). Live app: [field-failure-spc.streamlit.app](https://field-failure-spc.streamlit.app/).
@@ -191,6 +193,12 @@ streamlit run app/streamlit_app.py
 ```
 
 **Live app:** https://field-failure-spc.streamlit.app/ (Streamlit Community Cloud, deployed from `main`).
+
+![The app: one analysis from the KPI cards to capability](docs/media/app-tour.gif)
+
+![Switching to machine A, then removing the specification](docs/media/app-interaction.gif)
+
+GIFs recorded with `python -m src.reports.record_app_gifs` (Playwright, optional dev tool); banners built with `python -m src.reports.build_banner`.
 
 ## Data
 
