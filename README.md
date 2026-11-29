@@ -171,6 +171,16 @@ Notebook: [notebooks/03_msa.ipynb](notebooks/03_msa.ipynb). Simulated study: 10 
 - The control plan makes crimp height a special characteristic with X-bar/R charts per machine and shift, adds first-off verification after tool changes, a weekly range-by-shift review, a gauge MSA after the improvement and then yearly, and a 100% functional test for cavity position. Each line has a reaction plan.
 - **AP source:** the AIAG-VDA Action Priority table belongs to the copyrighted AIAG & VDA FMEA Handbook (2019), which I did not have. The AP values were looked up in the [Relyence reproduction of the table](https://relyence.com/help/user-guide/fmea-ap.html) and should be confirmed against the handbook before any real use. The table itself is not reproduced in this repository.
 
+### SPC app (Streamlit)
+
+[app/streamlit_app.py](app/streamlit_app.py): upload a CSV (or use the simulated crimp data), pick the measurement column and how subgroups are formed (a subgroup column or consecutive readings, n = 2–10), set the specification limits and the Phase I baseline, and get X-bar and R charts with Western Electric signals, the signal log (downloadable), control limits, Cp, Cpk with its 95% interval, Pp, Ppk, a normality check and a histogram against the spec. It runs the same tested `src/spc.py` and `src/capability.py` code as the notebooks, through [src/app_logic.py](src/app_logic.py), and uses the design system colors.
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Public deployment (Streamlit Community Cloud): to be done from the author's account; link pending.
+
 ## Data
 
 Sources, extraction dates and licenses: [data/README.md](data/README.md).

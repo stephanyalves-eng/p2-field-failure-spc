@@ -8,3 +8,4 @@ matplotlib
 reportlab
 scipy>=1.17
 openpyxl
+streamlit

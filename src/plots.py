@@ -92,7 +92,9 @@ def _axis_title(ax: plt.Axes, x: str | None = None, y: str | None = None) -> Non
         ax.set_ylabel(y.upper(), fontfamily=MONO, fontsize=7.5, color=TEXT_TERTIARY, labelpad=8)
 
 
-def _finish(fig: plt.Figure, title: str, path: Path, eyebrow: str | None, source: str | None):
+def _finish(
+    fig: plt.Figure, title: str, path: Path | None, eyebrow: str | None, source: str | None
+):
     """Eyebrow + title header, source footer, tight layout inside the reserved bands, save."""
     width, height = fig.get_size_inches()
     top = 1 - HEADER_IN / height
@@ -107,6 +109,8 @@ def _finish(fig: plt.Figure, title: str, path: Path, eyebrow: str | None, source
     if source:
         fig.text(left, 0.12 / height, f"SOURCE · {source.upper()}", fontfamily=MONO, fontsize=6.5,
                  color=TEXT_TERTIARY, va="bottom")  # fmt: skip
+    if path is None:  # caller (for example the Streamlit app) shows the figure itself
+        return fig
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -207,10 +211,10 @@ def xbar_r_chart(
     table: pd.DataFrame,
     lim: dict,
     title: str,
-    path: Path,
+    path: Path | None,
     eyebrow: str | None = None,
     source: str | None = None,
-) -> Path:
+) -> Path | plt.Figure:
     """Two stacked panels: X-bar chart and R chart, Phase I baseline shaded, signals marked."""
     fig, (ax_x, ax_r) = plt.subplots(
         2, 1, figsize=(11, 6 + HEADER_IN + FOOTER_IN), sharex=True, height_ratios=[3, 2]
@@ -251,14 +255,19 @@ def capability_histograms(
     lsl: float,
     usl: float,
     title: str,
-    path: Path,
+    path: Path | None,
     eyebrow: str | None = None,
     source: str | None = None,
-) -> Path:
+) -> Path | plt.Figure:
     """One histogram per panel (shared x axis) with the spec limits marked."""
     fig, axes = plt.subplots(
-        len(panels), 1, figsize=(9, 2.3 * len(panels) + HEADER_IN + FOOTER_IN), sharex=True
+        len(panels),
+        1,
+        figsize=(9, 2.3 * len(panels) + HEADER_IN + FOOTER_IN),
+        sharex=True,
+        squeeze=False,
     )
+    axes = axes[:, 0]
     bins = np.arange(lsl - 0.01, usl + 0.0105, 0.002)
     for ax, (label, values) in zip(axes, panels, strict=True):
         ax.hist(values, bins=bins, color=SERIES_1, edgecolor=SURFACE, linewidth=0.8)
