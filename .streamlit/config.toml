@@ -1,8 +1,28 @@
-# Stephany Alves Design System, light theme
+# Stephany Alves Design System: light page, dark (Deep Forest) sidebar
 [theme]
 base = "light"
-primaryColor = "#0B302B"
-backgroundColor = "#F5F4EC"
-secondaryBackgroundColor = "#E4ECE7"
-textColor = "#101714"
-font = "sans serif"
+primaryColor = "#0B302B"                 # --action-primary (forest 900)
+backgroundColor = "#F5F4EC"              # --surface-page (ivory)
+secondaryBackgroundColor = "#FFFFFF"     # --surface-card (white inputs and tables)
+textColor = "#101714"                    # --text-primary (near black)
+borderColor = "#D6D8D2"                  # --border-default (gray 200)
+linkColor = "#2F6B5B"                    # forest 600
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, Arial, sans-serif"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, Arial, sans-serif"
+headingFontWeights = [500, 500, 500]
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, Consolas, monospace"
+baseRadius = "4px"                       # panels and cards
+buttonRadius = "2px"                     # buttons, inputs, tags
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#E4ECE7"   # sage 100
+
+[theme.sidebar]
+backgroundColor = "#0B302B"              # --surface-inverse (Deep Forest)
+secondaryBackgroundColor = "#123D35"     # forest 800 (inputs on the dark band)
+textColor = "#F5F4EC"                    # ivory
+primaryColor = "#35D58A"                 # signal 500: the one highlight on dark
+borderColor = "#2F6B5B"                  # forest 600 hairlines
+linkColor = "#B9E8CF"                    # mint 300
+
+[client]
+toolbarMode = "viewer"
