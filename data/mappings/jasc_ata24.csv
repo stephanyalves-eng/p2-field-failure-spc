@@ -17,5 +17,5 @@ jasc_code,title,note
 2437,DC INDICATING SYSTEM,
 2440,EXTERNAL POWER SYSTEM,
 2450,AC POWER DISTRIBUTION SYSTEM,
-2460,DC POWER/DISTRIBUTION SYSTEM,"Code not printed in JASC_Code.doc; inferred from list order, to be confirmed"
+2460,DC POWER/DISTRIBUTION SYSTEM,"Not printed in JASC_Code.doc; confirmed in the FAA JASC code table PDF (sdrs.faa.gov/documents/JASC_Code.pdf)"
 2497,ELECTRICAL POWER SYSTEM WIRING,
