@@ -2,7 +2,7 @@
 
 Technical design and backlog map: [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
-**Status: v0.1 released; v1.0 content complete.** Field failure analysis, 8D, crimp height simulator, SPC, capability, Gage R&R, PFMEA, control plan and the [live SPC app](https://field-failure-spc.streamlit.app/) are done; the case study and the v1.0 release come next.
+**Status: v1.0.** Case study: [docs/CASE_STUDY.md](docs/CASE_STUDY.md). Live app: [field-failure-spc.streamlit.app](https://field-failure-spc.streamlit.app/).
 
 ## Business question
 
@@ -37,11 +37,22 @@ Which failure modes dominate the field in vehicle and aircraft electrical system
 
 ## Result
 
-### Summary so far
+### Answer to the business question
 
-- In the field data, the electrical system is the largest component group for the four electric vehicles (21% of complaint mentions, 31% of recall campaigns), and the AC generator and its drive dominate A320 family reports in ATA chapter 24.
-- Wiring, connector and terminal problems are a small but steady share in both sources: 6% of EV electrical complaints and 10% of A320 ATA 24 reports by part.
-- The 8D on recall 22V-317 shows a harness defect (terminals in the wrong connector cavities) that escaped because a detection barrier was assumed and not measured. The v1.0 work measures the crimping process and its gauge instead of assuming them.
+- **Field:** the electrical system is the largest component group for the four electric vehicles (21% of complaint mentions, 31% of recall campaigns), and the AC generator and its drive dominate A320 family reports in ATA chapter 24. Wiring, connector and terminal problems are a small but steady share in both: 6% of EV electrical complaints and 10% of A320 ATA 24 reports by part.
+- **Root cause example:** the 8D on recall 22V-317 shows a harness defect (terminals in the wrong connector cavities) that escaped because a detection barrier was assumed and not measured.
+- **Process (simulated):** the crimping process should not be released as is. Cpk is 1.30 against the 1.33 target, pulled down by a mean shift on machine B after a tool change and by higher spread on shift 3; without those causes Cpk is 1.61. The gauge is only conditional (%GRR 24.2%, ndc 5).
+- **What the control plan must require:** crimp height as a special characteristic with X-bar/R charts per machine and shift, a first-off check after every tool change, a better gauge with a new Gage R&R, and error-proofed terminal insertion with a functional test.
+
+### KPI results
+
+| KPI | Target / check | Result |
+|---|---|---|
+| Pareto concentration | Reported per data source | 52.8% (NHTSA complaints), 64.2% (recalls), 50.4% (electrical failure modes), 82.5% (FAA SDR by JASC), 61.7% (FAA SDR by part) |
+| Process capability | Cpk ≥ 1.33 after removing special causes | 1.61 after removal (meets); 1.30 as the process runs (action required) |
+| Measurement system | %GRR < 10% accept, 10–30% conditional | 24.2%: conditional |
+| Distinct categories | ndc ≥ 5 | 5: meets the minimum exactly |
+| Detection quality | All injected shifts flagged; false alarm rate reported | Mean shift flagged at the first shifted subgroup (90 of 90); shift 3 variance flagged by the R chart (6 of 120 subgroups) and clear by shift; X-bar false alarms 5 of 180 (2.8%) |
 
 ### Field failures (NHTSA, four EV models)
 
@@ -220,6 +231,8 @@ A complaint can name several components, so the 7,483 complaints make 12,837 com
 - Complaints are self-reported and not verified by NHTSA; counts reflect owner reporting behavior as well as defects.
 - Without sales or fleet data, complaint counts are not failure rates. Recent model years have had less time in service.
 - The SDR sample is small (154 reports in two years) and depends on what operators choose to report and how they code it; several chapter 24 reports concern other systems.
+- The crimping process and the Gage R&R study are simulated with known settings: they show that the method finds what was injected, not how a real line behaves.
+- Action Priority values were looked up in a vendor's reproduction of the AIAG-VDA table, not in the handbook itself.
 - Keyword coding of narratives is a first pass: 25% of electrical complaints stay "Not coded", and a spot check found charging-cable complaints in the "Wiring, connector or terminal" bucket.
 
 ## How to run
@@ -256,5 +269,5 @@ pytest
 ## How AI was used
 
 - **Claude (Claude Code)** wrote the extraction scripts, the analysis and chart code, the tests and the first draft of the README and of the 8D, and checked every number in the README against the generated tables.
-- **I** chose the scope (the four vehicles, the A320 family, the recall for the 8D), approved each download of public data, and reviewed and merged every change through a pull request.
-- **Judgment calls open to review:** the component taxonomy, the keyword rules for electrical failure modes, the SDR part groups and the hypotheses in the 8D (tagged [H]) were drafted with Claude and are published in the repository so they can be checked and changed.
+- **I** chose the scope (the four vehicles, the A320 family, the recall for the 8D), approved each download of public data, set the PFMEA severity, occurrence and detection ratings and looked up their Action Priority, published the Streamlit app, and reviewed and merged every change through a pull request.
+- **Judgment calls open to review:** the component taxonomy, the keyword rules for electrical failure modes, the SDR part groups, the simulator and gauge settings, the hypotheses in the 8D (tagged [H]) and the reasons written next to each PFMEA rating were drafted with Claude and are published in the repository so they can be checked and changed.
