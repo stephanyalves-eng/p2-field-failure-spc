@@ -19,7 +19,7 @@ Two public sources, read the same way:
 | NHTSA electrical complaints | 2,326 complaints, failure mode coded from the narrative | 50.4% (charging unit, display and software, high-voltage battery) |
 | FAA Service Difficulty Reports | 154 reports, Airbus A320 family, ATA chapter 24, 2024–2025 | 61.7% by part (generator and drive, contactor and protection, wiring and terminals) |
 
-- The **electrical system** is the largest group in EV complaints (21%) and recall campaigns (31%).
+- The **electrical system** is the largest group in EV complaint mentions (21%) and recall campaign mentions (31%; 33 of the 87 campaigns name it).
 - **Wiring, connector and terminal** problems are a small but steady share in both industries: 6% of EV electrical complaints, 10% of A320 ATA 24 reports by part.
 - An **8D on recall 22V-317** (camera terminals installed in each other's connector cavities, 7 vehicles) shows how a harness defect reaches the field: the insertion step had no error-proofing, and an investigation was closed on the assumption that a later test would always catch the defect. It did not.
 
