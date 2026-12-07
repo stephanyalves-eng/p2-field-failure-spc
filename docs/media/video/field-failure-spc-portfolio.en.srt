@@ -1,0 +1,77 @@
+1
+00:00:00,400 --> 00:00:05,779
+Poor terminals show up in service as
+intermittent connections, overheating and loss
+
+2
+00:00:05,779 --> 00:00:06,362
+of power.
+
+3
+00:00:06,402 --> 00:00:11,278
+Which failures dominate the field, and is the
+crimping process capable?
+
+4
+00:00:11,978 --> 00:00:17,151
+Public field data cover four electric vehicles
+and the Airbus A320 family.
+
+5
+00:00:17,191 --> 00:00:20,766
+Crimp height is simulated, with two planted
+special causes.
+
+6
+00:00:21,465 --> 00:00:24,989
+The electrical system leads both complaints
+and recalls.
+
+7
+00:00:25,029 --> 00:00:29,603
+An 8D on a real recall finds terminals in
+swapped cavities.
+
+8
+00:00:30,303 --> 00:00:34,679
+Crimp height then goes through control charts,
+capability and Gage R&R.
+
+9
+00:00:35,379 --> 00:00:37,990
+A Streamlit app runs the same tested code.
+
+10
+00:00:39,690 --> 00:00:42,499
+The charts catch machine B's tool change at
+once.
+
+11
+00:00:42,639 --> 00:00:47,143
+Cpk is 1.30, below the 1.33 target.
+
+12
+00:00:47,283 --> 00:00:51,032
+Without the special causes, it reaches 1.61.
+
+13
+00:00:51,732 --> 00:00:55,342
+The gauge is only conditional, at 24% R&R.
+
+14
+00:00:55,482 --> 00:01:00,973
+The control plan adds charts per machine and
+shift, and a first-off check after tool
+
+15
+00:01:00,973 --> 00:01:01,495
+changes.
+
+16
+00:01:02,196 --> 00:01:05,523
+Field Failure & SPC. Signal & Structure.
+
+17
+00:01:05,563 --> 00:01:09,266
+Field data are public. Process data are
+simulated.

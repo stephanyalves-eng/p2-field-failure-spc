@@ -1,0 +1,112 @@
+{
+  "title": "Field Failure & SPC | Signal & Structure",
+  "voice_note": "Each scene is one narration take (narration/scene_<id>.mp3 with character timings); each cue is one subtitle. 'caption' overrides the subtitle text. 'hold' adds seconds at the end of a scene.",
+  "scenes": [
+    {
+      "id": "problem",
+      "cues": [
+        {
+          "id": "01",
+          "text": "Poor terminals show up in service as intermittent connections, overheating and loss of power."
+        },
+        {
+          "id": "02",
+          "text": "Which failures dominate the field, and is the crimping process capable?"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "cues": [
+        {
+          "id": "03",
+          "text": "Public field data cover four electric vehicles and the Airbus A320 family."
+        },
+        {
+          "id": "04",
+          "text": "Crimp height is simulated, with two planted special causes."
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "cues": [
+        {
+          "id": "05",
+          "text": "The electrical system leads both complaints and recalls."
+        },
+        {
+          "id": "06",
+          "text": "An 8D on a real recall finds terminals in swapped cavities."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "cues": [
+        {
+          "id": "07",
+          "text": "Crimp height then goes through control charts, capability and Gage R and R.",
+          "caption": "Crimp height then goes through control charts, capability and Gage R&R."
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "cues": [
+        {
+          "id": "08",
+          "text": "A Streamlit app runs the same tested code."
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "findings",
+      "cues": [
+        {
+          "id": "09",
+          "text": "The charts catch machine B's tool change at once."
+        },
+        {
+          "id": "10",
+          "text": "Cpk is one point three zero, below the one point three three target.",
+          "caption": "Cpk is 1.30, below the 1.33 target."
+        },
+        {
+          "id": "11",
+          "text": "Without the special causes, it reaches one point six one.",
+          "caption": "Without the special causes, it reaches 1.61."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "cues": [
+        {
+          "id": "12",
+          "text": "The gauge is only conditional, at twenty-four percent R and R.",
+          "caption": "The gauge is only conditional, at 24% R&R."
+        },
+        {
+          "id": "13",
+          "text": "The control plan adds charts per machine and shift, and a first-off check after tool changes."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "cues": [
+        {
+          "id": "14",
+          "text": "Field Failure and SPC. Signal and Structure.",
+          "caption": "Field Failure & SPC. Signal & Structure."
+        },
+        {
+          "id": "15",
+          "text": "Field data are public. Process data are simulated."
+        }
+      ]
+    }
+  ]
+}
