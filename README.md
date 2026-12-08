@@ -41,7 +41,7 @@ Which failure modes dominate the field in vehicle and aircraft electrical system
 
 ### Answer to the business question
 
-- **Field:** the electrical system is the largest component group for the four electric vehicles (21% of complaint mentions, 31% of recall campaigns), and the AC generator and its drive dominate A320 family reports in ATA chapter 24. Wiring, connector and terminal problems are a small but steady share in both: 6% of EV electrical complaints and 10% of A320 ATA 24 reports by part.
+- **Field:** the electrical system is the largest component group for the four electric vehicles (21% of complaint mentions, 31% of recall campaign mentions), and the AC generator and its drive dominate A320 family reports in ATA chapter 24. Wiring, connector and terminal problems are a small but steady share in both: 6% of EV electrical complaints and 10% of A320 ATA 24 reports by part.
 - **Root cause example:** the 8D on recall 22V-317 shows a harness defect (terminals in the wrong connector cavities) that escaped because a detection barrier was assumed and not measured.
 - **Process (simulated):** the crimping process should not be released as is. Cpk is 1.30 against the 1.33 target, pulled down by a mean shift on machine B after a tool change and by higher spread on shift 3; without those causes Cpk is 1.61. The gauge is only conditional (%GRR 24.2%, ndc 5).
 - **What the control plan must require:** crimp height as a special characteristic with X-bar/R charts per machine and shift, a first-off check after every tool change, a better gauge with a new Gage R&R, and error-proofed terminal insertion with a functional test.
@@ -50,7 +50,7 @@ Which failure modes dominate the field in vehicle and aircraft electrical system
 
 | KPI | Target / check | Result |
 |---|---|---|
-| Pareto concentration | Reported per data source | 52.8% (NHTSA complaints), 64.2% (recalls), 50.4% (electrical failure modes), 82.5% (FAA SDR by JASC), 61.7% (FAA SDR by part) |
+| Pareto concentration | Reported per data source | 52.8% (NHTSA complaints), 64.2% (recall mentions), 50.4% (electrical failure modes), 82.5% (FAA SDR by JASC), 61.7% (FAA SDR by part) |
 | Process capability | Cpk ≥ 1.33 after removing special causes | 1.61 after removal (meets); 1.30 as the process runs (action required) |
 | Measurement system | %GRR < 10% accept, 10–30% conditional | 24.2%: conditional |
 | Distinct categories | ndc ≥ 5 | 5: meets the minimum exactly |
@@ -63,10 +63,10 @@ Notebook: [notebooks/01_field_failures.ipynb](notebooks/01_field_failures.ipynb)
 | Pareto | Top 3 | Top 3 share |
 |---|---|---:|
 | Complaints by component group (10,944 complaint-group mentions) | Electrical system, Driver assistance, Propulsion and powertrain | 52.8% |
-| Recall campaigns by component group (87 campaigns) | Electrical system, Body, lighting and visibility, Occupant protection | 64.2% |
+| Recall campaigns by component group (106 campaign-group mentions from 87 campaigns) | Electrical system, Body, lighting and visibility, Occupant protection | 64.2% |
 | Electrical complaints by failure mode (2,326 complaints) | Charging unit (ICCU / DC-DC / onboard charger), Display, software and controls, High-voltage battery or contactor | 50.4% |
 
-- The electrical system is the largest group in both complaints (21%) and recall campaigns (31%).
+- The electrical system is the largest group in both complaint mentions (21%) and recall campaign mentions (31%; 33 of the 87 campaigns name it).
 - Within electrical complaints, the charging unit (ICCU) leads with 30%, and 698 of these 699 complaints are on the Ioniq 5.
 - Wiring, connector or terminal problems are 6% of electrical complaints (132); thermal events (burning, smoke, fire) are another 7%, led by the Bolt EV (93 of 155).
 - By model year (years with at least 30 complaints), the share of complaints naming the electrical system is 71–79% for the Ioniq 5 (2022–2025), 41–65% for the Mach-E and 29–54% for the Bolt EV, against 8–21% for the Model 3.
